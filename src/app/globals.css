@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* ── Pinky soft palette ─────────────────────────────── */
+  --color-canvas: #fdf7f9;
+  --color-surface: #ffffff;
+
+  --color-blush-50: #fdf7f9;
+  --color-blush-100: #faecf1;
+  --color-blush-200: #f4d9e3;
+  --color-blush-300: #ebbccd;
+  --color-blush-400: #d07d9b;
+  --color-blush-500: #b65774;
+  --color-blush-600: #9c4563;
+  --color-blush-700: #7c3450;
+
+  --color-ink: #3b2b32;
+  --color-ink-soft: #6e5a63;
+  --color-ink-faint: #7d6a72;
+
+  --color-line: #e6cfd9;
+  --color-line-strong: #d8bcc8;
+
+  /* ── Status semantik ────────────────────────────────── */
+  --color-sage: #456f58;
+  --color-sage-soft: #e9f3ee;
+  --color-amber: #8a6a25;
+  --color-amber-soft: #fbf2e0;
+  --color-coral: #a04f4f;
+  --color-coral-soft: #fbeaea;
+  --color-sky: #4a6d92;
+  --color-sky-soft: #eaf1f7;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgba(59, 43, 50, 0.04),
+    0 10px 30px -18px rgba(59, 43, 50, 0.18);
+  --shadow-lift: 0 2px 4px rgba(59, 43, 50, 0.04),
+    0 18px 40px -20px rgba(59, 43, 50, 0.22);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-blush-200);
+    color: var(--color-blush-700);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-blush-400);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  /* Scrollbar lembut */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-blush-200) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--color-blush-200);
+    border-radius: 999px;
+    border: 3px solid var(--color-canvas);
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .animate-rise {
+    animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade {
+    animation: fade 0.2s ease-out both;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .animate-pop {
+    animation: pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
 }
